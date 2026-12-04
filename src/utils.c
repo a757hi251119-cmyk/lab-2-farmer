@@ -1,7 +1,9 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "utils.h"
 #include "player.h"
+
 
 int durak(char message[]) {
     int x;
@@ -11,6 +13,15 @@ int durak(char message[]) {
         while (getchar() != '\n');
     }
     return x;
+}
+
+void* safe_malloc(size_t size) {
+    void* ptr = malloc(size);
+    if (ptr == NULL) {
+        printf("Ошибка: не хватило памяти!\n");
+        exit(1);
+    }
+    return ptr;
 }
 
 int check_player(struct Player *p){

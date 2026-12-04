@@ -9,9 +9,10 @@
 void generate_map(struct Map *m, struct Player *p) {
     m->height = rand() % (MAX_MAP_SIZE - MIN_MAP_SIZE + 1) + MIN_MAP_SIZE;
     m->width = rand() % (MAX_MAP_SIZE - MIN_MAP_SIZE + 1) + MIN_MAP_SIZE;
-    m->map = (char**)malloc(m->height * sizeof(char*));
+    m->map = (char**)safe_malloc(m->height * sizeof(char*));
+    m->entities = safe_malloc(CRETURE_COUNT * sizeof(struct Entity));
     for (int i = 0; i < m->height; i++) {
-        m->map[i] = (char*)malloc(m->width * sizeof(char));
+        m->map[i] = (char*)safe_malloc(m->width * sizeof(char));
     }
     for (int i = 0; i < m->height; i++) {
         for (int j = 0; j < m->width; j++) {

@@ -8,6 +8,7 @@
 #define TREE 'T'
 #define ROCK 'R'
 #define PORTAL 'P'
+#define CRETURE_COUNT 5
 #include "player.h"
 #include "entity.h"
 
