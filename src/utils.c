@@ -25,12 +25,24 @@ void show_time(struct World* w) {
     printf("День: %d, %02d:00\n", w->day, w->hour);
 }
 void change_time(struct World* w) {
-    int add_h = durak("Сколько часов прибавить?\n");
-    w->hour += add_h;
-    if (w->hour >= 24) {
-        w->day += (w->hour / 24);
-        w->hour = w->hour % 24;
+    int add_h = durak("На сколько часов перемотать? ");
+    int new_hour = w->hour + add_h;
+    int crosses_night = 0;
+
+    if (new_hour >= 24) {
+        if (new_hour % 24 >= 2) crosses_night = 1;
     }
+    else {
+        if (w->hour < 2 && new_hour >= 2) crosses_night = 1;
+    }
+    if (crosses_night) {
+        printf("Нельзя, фермер должен спать!\n");
+        return;
+    }
+
+    w->hour = new_hour % 24;
+    w->day += new_hour / 24;
+    printf("Новое время: День %d, %02d:00\n", w->day, w->hour);
 }
 void load_items(char item_names[][MAX_NAME_LEN]) {
     FILE* file = fopen("items.txt", "r");

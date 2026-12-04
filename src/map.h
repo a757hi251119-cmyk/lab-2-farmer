@@ -9,13 +9,15 @@
 #define ROCK 'R'
 #define PORTAL 'P'
 #include "player.h"
-
+#include "entity.h"
 
 struct Map {
+	struct Entity* entities;
 	char** map;
 	int width;
 	int height;
 	int floor;
+	int entity_count;
 };
 void generate_map(struct Map* m, struct Player* p);
 void print_map(struct Map* m);

@@ -14,7 +14,7 @@ struct Player {
 	int x, y;
 	int inventory[INVENTORY_SIZE];
 	int active_relic; // 0 - нет, 1 - кольцо Жадности, 2 - сапоги-скороходы, 3 - камень тролля
-
+	int attack, defense;
 };
 
 void create_player(struct Player** p);

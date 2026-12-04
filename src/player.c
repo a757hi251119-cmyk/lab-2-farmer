@@ -19,6 +19,7 @@ void create_player(struct Player** p) {
             *p = NULL;
         }
     }
+
     *p = (struct Player*)malloc(sizeof(struct Player));
     if (*p == NULL) { 
         printf("Ошибка памяти\n"); 
@@ -34,6 +35,8 @@ void create_player(struct Player** p) {
     (*p)->stamina = 50;
     (*p)->max_stamina = 50;
     (*p)->gold = 0;
+    (*p)->attack = 5;
+    (*p)->defense = 2;
     for (int i = 0; i < INVENTORY_SIZE; i++) {
         (*p)->inventory[i] = 0;
     }
@@ -45,9 +48,11 @@ void show_player_card(struct Player* p) {
     printf("Имя: %s\n", p->name);
     printf("HP: %d/%d\n", p->hp, p->max_hp);
     printf("Stamina: %d/%d\n", p->stamina, p->max_stamina);
+    printf("Удар: %d\n", p->attack);
+    printf("Защита: %d\n", p->defense);
     printf("Золото: %d\n", p->gold);
     printf("Инвентарь:\n");
-
+    
     for (int i = 0; i < INVENTORY_SIZE; i++) {
         if (p->inventory[i] != 0) {
             printf("Слот %d: %d\n", i, p->inventory[i]);
