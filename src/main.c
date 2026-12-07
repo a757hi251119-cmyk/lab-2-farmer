@@ -75,6 +75,7 @@ int main() {
             break;
         case 12:
             if (!check_player(pl)) break;
+            char last_event[128] = "Приключение началось!";
             struct Map map;
             map.floor = 1;
             generate_map(&map, pl);
@@ -91,6 +92,7 @@ int main() {
 
                 printf("HP: %d/%d | Стамина: %d/%d | Золото: %d | Этаж: %d | Время: %02d:00 | Амулет: %s\n",
                     pl->hp, pl->max_hp, pl->stamina, pl->max_stamina, pl->gold, map.floor, world.hour, relic_name);
+                printf("| %s |\n", last_event);
                 draw_entities(&map);
                 print_map(&map);
                 printf("Куда идём? (W/A/S/D, Q - выход): ");
@@ -142,11 +144,8 @@ int main() {
                 }
 
                 if (entity_id != -1) {
-                    char last_event[128] = "";
                     struct Entity* found_entity = &map.entities[entity_id];
                     interact_with_entity(pl, found_entity, last_event);
-
-                    printf("%s\n", last_event);
                     pl->stamina -= 2;
                     if (found_entity->is_alive == 0) {
                         map.map[found_entity->y][found_entity->x] = EMPTY;
@@ -178,6 +177,13 @@ int main() {
 
                     if (pl->stamina < 0) {
                         printf("Вы пали без сил! Эвакуация...\n");
+                        pl->gold /= 2;
+                        free_map(&map);
+                        break;
+                    }
+
+                    if (pl->hp <= 0) {
+                        printf("Вы погибли! Экстренная эвакуация...\n");
                         pl->gold /= 2;
                         free_map(&map);
                         break;
