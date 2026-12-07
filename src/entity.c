@@ -16,7 +16,7 @@ void draw_entities(struct Map* m) {
     }
 }
 
-void interact_with_entity(struct Player* p, struct Entity* e, char* last_event) {
+void interact_with_entity(struct Player* p, struct Entity* e, struct Map *m, char* last_event) {
     if (e->is_alive == 0) {
         return;
     }
@@ -27,7 +27,8 @@ void interact_with_entity(struct Player* p, struct Entity* e, char* last_event) 
 
         if (e->hp <= 0) {
             e->is_alive = 0;
-
+            m->destroyed += 1;
+            
             int free_slot = -1;
             for (int i = 0; i < INVENTORY_SIZE; i++) {
                 if (p->inventory[i] == 0) {
@@ -66,6 +67,7 @@ void interact_with_entity(struct Player* p, struct Entity* e, char* last_event) 
             p->gold += 20;
             sprintf(last_event, "Монстр был убит! Вы получили +20 золота");
             p->monsters_killed += 1;
+            m->destroyed += 1;
         }
         else {
             int demage_to_hero = e->attack - (p->defense / 2);

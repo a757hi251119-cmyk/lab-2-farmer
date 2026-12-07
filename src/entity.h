@@ -23,7 +23,7 @@ struct Entity {
 };
 
 void generate_entities(struct Map* m, int floor_depth);
-void interact_with_entity(struct Player* p, struct Entity* e, char* last_event);
+void interact_with_entity(struct Player* p, struct Entity* e, struct Map* m, char* last_event);
 void draw_entities(struct Map* m);
 void free_entities(struct Map* m);
 

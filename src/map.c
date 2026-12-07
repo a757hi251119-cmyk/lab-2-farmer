@@ -6,9 +6,11 @@
 #include "utils.h"
 
 
-void generate_map(struct Map *m, struct Player *p) {
+void generate_map(struct Map *m, struct Player *p, int bonus_heal) {
     m->height = rand() % (MAX_MAP_SIZE - MIN_MAP_SIZE + 1) + MIN_MAP_SIZE;
     m->width = rand() % (MAX_MAP_SIZE - MIN_MAP_SIZE + 1) + MIN_MAP_SIZE;
+    m->may_destroy = 0;
+    m->destroyed = 0;
     m->map = (char**)safe_malloc(m->height * sizeof(char*));
     for (int i = 0; i < m->height; i++) {
         m->map[i] = (char*)safe_malloc(m->width * sizeof(char));
@@ -59,6 +61,7 @@ void generate_map(struct Map *m, struct Player *p) {
                     m->entities[i].attack = 0;
                     m->entities[i].drop_item_id = 1;
                     m->entities[i].defense = 0;
+                    m->may_destroy += 1;
                 }
                 else if (chance < 70) {
                     m->entities[i].type = ENT_ROCK;
@@ -68,15 +71,28 @@ void generate_map(struct Map *m, struct Player *p) {
                     m->entities[i].attack = 0;
                     m->entities[i].drop_item_id = 2;
                     m->entities[i].defense = 0;
+                    m->may_destroy += 1;
                 }
                 else if (chance < 90) {
-                    m->entities[i].type = ENT_MONSTER;
-                    m->entities[i].symbol = 'M';
-                    m->entities[i].hp = 30 + (m->floor * CONST_MN);
-                    m->entities[i].max_hp = 30 + (m->floor * CONST_MN);
-                    m->entities[i].attack = 5 + m->floor;
-                    m->entities[i].drop_item_id = 6;
-                    m->entities[i].defense = 1 + m->floor;
+                    if (bonus_heal == 1 && chance >= 80) {
+                        m->entities[i].type = ENT_HEAL;
+                        m->entities[i].symbol = '+';
+                        m->entities[i].hp = 1;
+                        m->entities[i].max_hp = 1;
+                        m->entities[i].attack = 0;
+                        m->entities[i].drop_item_id = 0;
+                        m->entities[i].defense = 0;                 
+                    }
+                    else {
+                        m->entities[i].type = ENT_MONSTER;
+                        m->entities[i].symbol = 'M';
+                        m->entities[i].hp = 30 + (m->floor * CONST_MN);
+                        m->entities[i].max_hp = 30 + (m->floor * CONST_MN);
+                        m->entities[i].attack = 5 + m->floor;
+                        m->entities[i].drop_item_id = 6;
+                        m->entities[i].defense = 1 + m->floor;
+                        m->may_destroy += 1;
+                    }
                 }
                 else {
                     m->entities[i].type = ENT_HEAL;

@@ -78,7 +78,7 @@ int main() {
             char last_event[128] = "Приключение началось!";
             struct Map map;
             map.floor = 1;
-            generate_map(&map, pl);
+            generate_map(&map, pl, 0);
             char move;
             int wrap_count = 0;
             int portal_spawned = 0;
@@ -146,7 +146,7 @@ int main() {
 
                 if (entity_id != -1) {
                     struct Entity* found_entity = &map.entities[entity_id];
-                    interact_with_entity(pl, found_entity, last_event);
+                    interact_with_entity(pl, found_entity, &map, last_event);
                     pl->stamina -= 2;
                     if (found_entity->is_alive == 0) {
                         map.map[found_entity->y][found_entity->x] = EMPTY;
@@ -192,7 +192,7 @@ int main() {
                         break;
                     }
 
-                    if (rand() % 100 < 20) { 
+                    if (rand() % 100 < 20) {
                         int new_relic = rand() % 3 + 1;
                         printf("Вы нашли реликвию! Надеть (1) или продать за 25 золота (2)? ");
                         int choice = durak("");
@@ -204,10 +204,15 @@ int main() {
                         }
                     }
 
-                    generate_map(&map, pl);
+                    if (map.destroyed < map.may_destroy / 10) {
+                        printf("Природа довольна вашей бережностью! На следующем этаже больше аптечек.\n");
+                        generate_map(&map, pl, 1);
+                    }
+                    else {
+                        generate_map(&map, pl, 0);
+                    }
                     wrap_count = 0;
-                    portal_spawned = 0;
-                    
+                    portal_spawned = 0;                   
                 }
                 else {
                     map.map[pl->y][pl->x] = EMPTY;
@@ -223,6 +228,35 @@ int main() {
                 if (pl->active_relic == 3) { // Камень тролля
                     pl->hp += 1;
                     if (pl->hp > pl->max_hp) pl->hp = pl->max_hp;
+                }
+                // ЭНТЫ
+                if (map.destroyed > map.may_destroy / 2) {
+                    for (int i = 0; i < map.entity_count; i++) {
+                        if (map.entities[i].is_alive == 0) {
+                            int ex, ey; // ПОИСК СЛУЧАЙНОГО МЕСТА
+                            while (true) {
+                                ex = rand() % map.width;
+                                ey = rand() % map.height;
+                                if (map.map[ey][ex] == EMPTY) {
+                                    break; 
+                                }
+                            }
+                            map.entities[i].x = ex;
+                            map.entities[i].y = ey;
+                            
+                            map.entities[i].is_alive = 1;
+                            map.entities[i].type = ENT_MONSTER;
+                            map.entities[i].symbol = 'E';
+                            map.entities[i].hp = 45 + (map.floor * CONST_MN);
+                            map.entities[i].max_hp = 45 + (map.floor * CONST_MN);
+                            map.entities[i].attack = 10 + map.floor;
+                            map.entities[i].defense = 5 + map.floor;
+
+                            map.destroyed -= map.may_destroy / 2;
+                            printf("Природа разгневана! На карте появился Энт!\n");
+                            break;
+                        }
+                    }
                 }
 
                 if (pl->stamina < 0 || (world.hour >= 2 && world.hour < 8)) {

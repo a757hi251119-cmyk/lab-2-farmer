@@ -21,8 +21,10 @@ struct Map {
 	int height;
 	int floor;
 	int entity_count;
+	int may_destroy;
+	int destroyed;
 };
-void generate_map(struct Map* m, struct Player* p);
+void generate_map(struct Map* m, struct Player* p, int bonus_heal);
 void print_map(struct Map* m);
 void free_map(struct Map* m);
 #endif
