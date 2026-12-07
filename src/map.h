@@ -8,7 +8,9 @@
 #define TREE 'T'
 #define ROCK 'R'
 #define PORTAL 'P'
-#define CRETURE_COUNT 5
+#define CREATURE_COUNT 5
+#define CONST_MN 10
+#define ENTITY_PERCENT 15
 #include "player.h"
 #include "entity.h"
 

@@ -19,6 +19,7 @@ struct Entity {
     int attack;          
     int drop_item_id;    
     int is_alive;
+    int defense;
 };
 
 void generate_entities(struct Map* m, int floor_depth);

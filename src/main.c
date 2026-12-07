@@ -91,6 +91,7 @@ int main() {
 
                 printf("HP: %d/%d | Стамина: %d/%d | Золото: %d | Этаж: %d | Время: %02d:00 | Амулет: %s\n",
                     pl->hp, pl->max_hp, pl->stamina, pl->max_stamina, pl->gold, map.floor, world.hour, relic_name);
+                draw_entities(&map);
                 print_map(&map);
                 printf("Куда идём? (W/A/S/D, Q - выход): ");
                 scanf(" %c", &move);
@@ -131,10 +132,34 @@ int main() {
                         }
                     }
                 }
-                if (map.map[new_y][new_x] == TREE || map.map[new_y][new_x] == ROCK) {
-                    printf("Туда нельзя!\n");
-                    map.map[pl->y][pl->x] = HERO;
+
+                int entity_id = -1;
+                for (int i = 0; i < map.entity_count; i++) {
+                    if (map.entities[i].is_alive == 1 && map.entities[i].x == new_x && map.entities[i].y == new_y) {
+                        entity_id = i;
+                        break;
+                    }
                 }
+
+                if (entity_id != -1) {
+                    char last_event[128] = "";
+                    struct Entity* found_entity = &map.entities[entity_id];
+                    interact_with_entity(pl, found_entity, last_event);
+
+                    printf("%s\n", last_event);
+                    pl->stamina -= 2;
+                    if (found_entity->is_alive == 0) {
+                        map.map[found_entity->y][found_entity->x] = EMPTY;
+                    }
+            
+                    if (found_entity->type == ENT_HEAL) {
+                        map.map[pl->y][pl->x] = EMPTY;
+                        pl->x = new_x;
+                        pl->y = new_y;
+                        map.map[pl->y][pl->x] = HERO;
+                    }
+                }
+                
                 else if (map.map[new_y][new_x] == PORTAL) {
                     free_map(&map);
                     map.floor++;
@@ -151,7 +176,7 @@ int main() {
                     if (pl->active_relic == 2) stamina_cost_floor = 1; // Сапоги-скороходы
                     pl->stamina -= stamina_cost_floor;
 
-                    if (pl->stamina <= 0) {
+                    if (pl->stamina < 0) {
                         printf("Вы пали без сил! Эвакуация...\n");
                         pl->gold /= 2;
                         free_map(&map);
@@ -190,7 +215,8 @@ int main() {
                     pl->hp += 1;
                     if (pl->hp > pl->max_hp) pl->hp = pl->max_hp;
                 }
-                if (pl->stamina <= 0 || (world.hour >= 2 && world.hour < 8)) {
+
+                if (pl->stamina < 0 || (world.hour >= 2 && world.hour < 8)) {
                     printf("Вы пали без сил! Эвакуация...\n");
                     pl->gold /= 2;
                     free_map(&map);

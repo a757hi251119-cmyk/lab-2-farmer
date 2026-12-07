@@ -32,8 +32,8 @@ void create_player(struct Player** p) {
     (*p)->name[strcspn((*p)->name, "\n")] = '\0';
     (*p)->hp = 100;
     (*p)->max_hp = 100;
-    (*p)->stamina = 50;
-    (*p)->max_stamina = 50;
+    (*p)->stamina = 100;
+    (*p)->max_stamina = 100;
     (*p)->gold = 0;
     (*p)->attack = 5;
     (*p)->defense = 2;
