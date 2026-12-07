@@ -68,7 +68,7 @@ int main() {
             find_item(pl, item_names);
             break;
         case 10:
-            write_diary(&world, pl, item_names);
+            write_diary(&world, pl, item_names, 0);
             break;
         case 11:
             process_logs();
@@ -98,6 +98,7 @@ int main() {
                 printf("Куда идём? (W/A/S/D, Q - выход): ");
                 scanf(" %c", &move);
                 if (move == 'Q') {
+                    write_diary(&world, pl, item_names, map.floor);
                     free_map(&map);
                     break;
                 }
@@ -177,6 +178,7 @@ int main() {
 
                     if (pl->stamina < 0) {
                         printf("Вы пали без сил! Эвакуация...\n");
+                        write_diary(&world, pl, item_names, map.floor);
                         pl->gold /= 2;
                         free_map(&map);
                         break;
@@ -184,6 +186,7 @@ int main() {
 
                     if (pl->hp <= 0) {
                         printf("Вы погибли! Экстренная эвакуация...\n");
+                        write_diary(&world, pl, item_names, map.floor);
                         pl->gold /= 2;
                         free_map(&map);
                         break;
@@ -224,6 +227,7 @@ int main() {
 
                 if (pl->stamina < 0 || (world.hour >= 2 && world.hour < 8)) {
                     printf("Вы пали без сил! Эвакуация...\n");
+                    write_diary(&world, pl, item_names, map.floor);
                     pl->gold /= 2;
                     free_map(&map);
                     break;

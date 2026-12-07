@@ -37,6 +37,8 @@ void create_player(struct Player** p) {
     (*p)->gold = 0;
     (*p)->attack = 5;
     (*p)->defense = 2;
+    (*p)->resources_got = 0;
+    (*p)->monsters_killed = 0;
     for (int i = 0; i < INVENTORY_SIZE; i++) {
         (*p)->inventory[i] = 0;
     }
@@ -130,7 +132,7 @@ void find_item(struct Player *p, char item_names[][MAX_NAME_LEN]) {
         printf("В рюкзаке нет этого предмета\n");
     }
 }
-void write_diary(struct World *w, struct Player *p, char item_names[][MAX_NAME_LEN]) {
+void write_diary(struct World *w, struct Player *p, char item_names[][MAX_NAME_LEN], int floor) {
     if (!check_player(p)) return;
     FILE* file = fopen("diary.txt", "a");
     if (file == NULL) {
@@ -145,6 +147,9 @@ void write_diary(struct World *w, struct Player *p, char item_names[][MAX_NAME_L
             fprintf(file, "Слот %d: %s\n", i, item_names[p->inventory[i]]);
         }
     }
+    fprintf(file, "Этаж: %d\n", floor);
+    fprintf(file, "Добыто ресурсов: %d\n", p->resources_got);
+    fprintf(file, "Побеждено монстров: %d\n", p->monsters_killed);
     fclose(file);
     printf("Дневник обновлён\n");
 

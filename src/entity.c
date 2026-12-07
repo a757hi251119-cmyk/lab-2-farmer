@@ -38,6 +38,7 @@ void interact_with_entity(struct Player* p, struct Entity* e, char* last_event) 
             if (free_slot != -1) {
                 p->inventory[free_slot] = e->drop_item_id;
                 sprintf(last_event, "Вы разрубили объект и получили объект");
+                p->resources_got += 1;
             }
             else {
                 sprintf(last_event, "Рюкзак полон");
@@ -64,6 +65,7 @@ void interact_with_entity(struct Player* p, struct Entity* e, char* last_event) 
             e->is_alive = 0;
             p->gold += 20;
             sprintf(last_event, "Монстр был убит! Вы получили +20 золота");
+            p->monsters_killed += 1;
         }
         else {
             int demage_to_hero = e->attack - (p->defense / 2);

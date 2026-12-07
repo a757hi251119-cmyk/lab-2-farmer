@@ -15,6 +15,8 @@ struct Player {
 	int inventory[INVENTORY_SIZE];
 	int active_relic; // 0 - нет, 1 - кольцо Жадности, 2 - сапоги-скороходы, 3 - камень тролля
 	int attack, defense;
+	int resources_got; // Сколько ресурсов добыто
+	int monsters_killed;    // Сколько монстров убито
 };
 
 void create_player(struct Player** p);
@@ -24,5 +26,5 @@ void put_item(struct Player* p, char item_names[][MAX_NAME_LEN]);
 void delete_item(struct Player* p, char item_names[][MAX_NAME_LEN]);
 void delate_all_items(struct Player* p, char item_names[][MAX_NAME_LEN]);
 void find_item(struct Player* p, char item_names[][MAX_NAME_LEN]);
-void write_diary(struct World* w, struct Player* p, char item_names[][MAX_NAME_LEN]);
+void write_diary(struct World* w, struct Player* p, char item_names[][MAX_NAME_LEN], int floor);
 #endif 
