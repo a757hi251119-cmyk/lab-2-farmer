@@ -1,4 +1,5 @@
 #include "player.h"
+#include "save.h"
 #include "utils.h"
 #include "map.h"
 #include <string.h>
@@ -30,6 +31,9 @@ int main() {
         printf("[11] Анализатор логов\n");
         printf("[12] Навстречу приключениям!\n");
         printf("[13] Лечь спать\n");
+        printf("[14] Сохранить персонажа\n");
+        printf("[15] Загрузить персонажа\n");
+        printf("[16] Показать статистику\n");
         printf("Выбор: ");
         while (scanf("%d", &choice) != 1) {
             printf("Ошибка! Введите число: ");
@@ -171,6 +175,9 @@ int main() {
                     floor_start_time = time(NULL);
                     free_map(&map);
                     map.floor++;
+                    if (map.floor > pl->stats.max_floor) {
+                        pl->stats.max_floor = map.floor;
+                    }
                     int gold_reward = 10 * map.floor;
                     if (pl->active_relic == 1) gold_reward *= 2; // Кольцо жадности
                     pl->gold += gold_reward;
@@ -230,6 +237,8 @@ int main() {
                     map.map[pl->y][pl->x] = EMPTY;
                     pl->x = new_x;
                     pl->y = new_y;
+                    pl->stats.steps += 1;
+                    sprintf(last_event, "Вы идете по карте...");
                     map.map[pl->y][pl->x] = HERO;
                 }
 
@@ -290,6 +299,31 @@ int main() {
             pl->stamina = pl->max_stamina;
             printf("Вы выспались! День %d, 08:00\n", world.day);
             break;
+        case 14:
+            if (!check_player(pl)) break;
+            save_game(pl, &world, "save.txt");
+            printf("Прогресс сохранен!");
+        case 15:
+            if (pl != NULL) {
+                printf("Удаляем старого игрока...\n");
+                free(pl);
+                pl = NULL;
+            }
+            pl = safe_malloc(sizeof(struct Player)); // выделяем память для нового игрока
+
+            if (load_game(pl, &world, "save.txt") == 1) { // загружаем данные из файла
+                printf("Загружено!\n");
+            }
+            else {
+                printf("Ошибка загрузки!\n");
+                free(pl); // если не загрузилось, очищаем память
+                pl = NULL;
+            }
+            break;
+        case 16:
+            if (!check_player(pl)) break;
+            show_stats(pl);
+
         default:
             printf("Неверный ввод\n");
 

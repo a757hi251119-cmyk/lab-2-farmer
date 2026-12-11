@@ -27,6 +27,7 @@ int save_game(struct Player* p, struct World* w, const char* filename) {
     fprintf(file, "%d\n", p->stats.monsters_killed);
     fprintf(file, "%d\n", p->stats.max_floor);
     fprintf(file, "%d\n", p->stats.max_dealt_dmg);
+    fprintf(file, "%d\n", p->stats.max_got_dmg);
     fprintf(file, "%d\n", p->stats.best_floor_time);
     fprintf(file, "%d\n", p->stats.total_time);
 

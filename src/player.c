@@ -57,6 +57,7 @@ void update_floor_time(time_t start, time_t end, struct Player* p) {
         p->stats.best_floor_time = (int)finish;
         printf("Новый рекорд времени прохождения этажа: %d сек!\n", (int)finish);
     }
+    p->stats.total_time += (int)finish;
 }
 
 
@@ -169,4 +170,21 @@ void write_diary(struct World *w, struct Player *p, char item_names[][MAX_NAME_L
     fclose(file);
     printf("Дневник обновлён\n");
 
+}
+
+void show_stats(struct Player* p) {
+    if (!check_player(p)) return;
+
+    printf("========= СТАТИСТИКА ПЕРСОНАЖА %s =========\n", p->name);
+    printf(" Сделано шагов:          %d\n", p->stats.steps);
+    printf(" Добыто ресурсов:        %d\n", p->stats.resources_got);
+    printf(" Побеждено монстров:     %d\n", p->stats.monsters_killed);
+    printf(" Максимальный этаж:      %d\n", p->stats.max_floor);
+    printf("----------------------------------------\n");
+    printf(" Макс. нанесенный урон:  %d\n", p->stats.max_dealt_dmg);
+    printf(" Макс. полученный урон:  %d\n", p->stats.max_got_dmg);
+    printf("----------------------------------------\n");
+    printf(" Рекорд скорости этажа:  %d сек.\n", p->stats.best_floor_time);
+    printf(" Всего времени в игре:   %d сек.\n", p->stats.total_time);
+    printf("===========================================\n\n");
 }

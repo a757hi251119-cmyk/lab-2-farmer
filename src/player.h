@@ -41,4 +41,5 @@ void delate_all_items(struct Player* p, char item_names[][MAX_NAME_LEN]);
 void find_item(struct Player* p, char item_names[][MAX_NAME_LEN]);
 void write_diary(struct World* w, struct Player* p, char item_names[][MAX_NAME_LEN], int floor);
 void update_floor_time(time_t start, time_t end, struct Player* p);
+void show_stats(struct Player* p);
 #endif 

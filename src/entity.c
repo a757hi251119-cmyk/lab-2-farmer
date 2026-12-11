@@ -23,7 +23,8 @@ void interact_with_entity(struct Player* p, struct Entity* e, struct Map *m, cha
     p->stamina -= 2;
     if (e->type == ENT_TREE || e->type == ENT_ROCK) {
         e->hp -= p->attack;
-        sprintf(last_event, "Вы ударили дерево на %d. Осталось %d HP", p->attack, e->hp);
+        char* name = (e->type == ENT_TREE) ? "дерево" : "камень";
+        sprintf(last_event, "Вы ударили %s на %d. Осталось %d HP", name, p->attack, e->hp);
 
         if (e->hp <= 0) {
             e->is_alive = 0;
@@ -59,6 +60,9 @@ void interact_with_entity(struct Player* p, struct Entity* e, struct Map *m, cha
         if (demage_to_monster < 1) {
             demage_to_monster = 1;
         }
+        if (demage_to_monster > p->stats.max_dealt_dmg) {
+            p->stats.max_dealt_dmg = demage_to_monster;
+        }
         e->hp -= demage_to_monster;
         sprintf(last_event, "Вы нанесли монстру %d урона. У монстра осталось %d HP.", demage_to_monster, e->hp);
                 
@@ -73,6 +77,9 @@ void interact_with_entity(struct Player* p, struct Entity* e, struct Map *m, cha
             int demage_to_hero = e->attack - (p->defense / 2);
             if (demage_to_hero < 1) {
                 demage_to_hero = 1;
+            }
+            if (demage_to_hero > p->stats.max_got_dmg) {
+                p->stats.max_got_dmg = demage_to_hero;
             }
             p->hp -= demage_to_hero;
             sprintf(last_event, "Вы нанесли монстру %d/%d урона. Монстр нанес вам %d/%d.", demage_to_monster, e->hp, demage_to_hero, p->hp);

@@ -6,5 +6,5 @@ struct Player;
 
 
 int save_game(struct Player* p, struct World* w, const char* filename);
-int load_game(struct Player* p, const char* filename);
+int load_game(struct Player* p, struct World* w, const char* filename);
 #endif
