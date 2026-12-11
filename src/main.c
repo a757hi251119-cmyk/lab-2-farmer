@@ -83,6 +83,9 @@ int main() {
             int wrap_count = 0;
             int portal_spawned = 0;
             int new_x, new_y;
+            time_t floor_start_time = time(NULL);
+            time_t floor_end_time;
+
 
             while (true) {
                 const char* relic_name = "Нет";
@@ -98,6 +101,8 @@ int main() {
                 printf("Куда идём? (W/A/S/D, Q - выход): ");
                 scanf(" %c", &move);
                 if (move == 'Q') {
+                    floor_end_time = time(NULL);
+                    update_floor_time(floor_start_time, floor_end_time, pl);
                     write_diary(&world, pl, item_names, map.floor);
                     free_map(&map);
                     break;
@@ -161,6 +166,9 @@ int main() {
                 }
                 
                 else if (map.map[new_y][new_x] == PORTAL) {
+                    floor_end_time = time(NULL);
+                    update_floor_time(floor_start_time, floor_end_time, pl);
+                    floor_start_time = time(NULL);
                     free_map(&map);
                     map.floor++;
                     int gold_reward = 10 * map.floor;
@@ -178,6 +186,8 @@ int main() {
 
                     if (pl->stamina < 0) {
                         printf("Вы пали без сил! Эвакуация...\n");
+                        floor_end_time = time(NULL);
+                        update_floor_time(floor_start_time, floor_end_time, pl);
                         write_diary(&world, pl, item_names, map.floor);
                         pl->gold /= 2;
                         free_map(&map);
@@ -186,6 +196,8 @@ int main() {
 
                     if (pl->hp <= 0) {
                         printf("Вы погибли! Экстренная эвакуация...\n");
+                        floor_end_time = time(NULL);
+                        update_floor_time(floor_start_time, floor_end_time, pl);
                         write_diary(&world, pl, item_names, map.floor);
                         pl->gold /= 2;
                         free_map(&map);
@@ -261,6 +273,8 @@ int main() {
 
                 if (pl->stamina < 0 || (world.hour >= 2 && world.hour < 8)) {
                     printf("Вы пали без сил! Эвакуация...\n");
+                    floor_end_time = time(NULL);
+                    update_floor_time(floor_start_time, floor_end_time, pl);
                     write_diary(&world, pl, item_names, map.floor);
                     pl->gold /= 2;
                     free_map(&map);

@@ -1,3 +1,4 @@
+#include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -49,6 +50,15 @@ void create_player(struct Player** p) {
         (*p)->inventory[i] = 0;
     }
 }
+
+void update_floor_time(time_t start, time_t end, struct Player* p) {
+    double finish = difftime(end, start);
+    if ((int)finish < p->stats.best_floor_time) {
+        p->stats.best_floor_time = (int)finish;
+        printf("Новый рекорд времени прохождения этажа: %d сек!\n", (int)finish);
+    }
+}
+
 
 void show_player_card(struct Player* p) {
     if (!check_player(p)) return;

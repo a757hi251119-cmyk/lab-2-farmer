@@ -1,3 +1,4 @@
+#include <time.h>
 #ifndef PLAYER_H
 #define PLAYER_H
 #define INVENTORY_SIZE 10
@@ -39,4 +40,5 @@ void delete_item(struct Player* p, char item_names[][MAX_NAME_LEN]);
 void delate_all_items(struct Player* p, char item_names[][MAX_NAME_LEN]);
 void find_item(struct Player* p, char item_names[][MAX_NAME_LEN]);
 void write_diary(struct World* w, struct Player* p, char item_names[][MAX_NAME_LEN], int floor);
+void update_floor_time(time_t start, time_t end, struct Player* p);
 #endif 
