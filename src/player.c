@@ -37,8 +37,14 @@ void create_player(struct Player** p) {
     (*p)->gold = 0;
     (*p)->attack = 5;
     (*p)->defense = 2;
-    (*p)->resources_got = 0;
-    (*p)->monsters_killed = 0;
+    (*p)->stats.resources_got = 0;
+    (*p)->stats.monsters_killed = 0;
+    (*p)->stats.steps = 0;
+    (*p)->stats.max_floor = 0;
+    (*p)->stats.max_dealt_dmg = 0;
+    (*p)->stats.max_got_dmg = 0;
+    (*p)->stats.best_floor_time = 999999;
+    (*p)->stats.total_time = 0;
     for (int i = 0; i < INVENTORY_SIZE; i++) {
         (*p)->inventory[i] = 0;
     }
@@ -148,8 +154,8 @@ void write_diary(struct World *w, struct Player *p, char item_names[][MAX_NAME_L
         }
     }
     fprintf(file, "Этаж: %d\n", floor);
-    fprintf(file, "Добыто ресурсов: %d\n", p->resources_got);
-    fprintf(file, "Побеждено монстров: %d\n", p->monsters_killed);
+    fprintf(file, "Добыто ресурсов: %d\n", p->stats.resources_got);
+    fprintf(file, "Побеждено монстров: %d\n", p->stats.monsters_killed);
     fclose(file);
     printf("Дневник обновлён\n");
 

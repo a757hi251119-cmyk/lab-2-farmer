@@ -6,6 +6,17 @@
 
 struct World;
 
+struct Stats {
+	int steps;
+	int resources_got;
+	int monsters_killed;
+	int max_floor;
+	int max_dealt_dmg; // макс нанесенный удар
+	int max_got_dmg; // макс полученный удар
+	int best_floor_time; // мин время прохождения этажа
+	int total_time; // сумарнное время в игре
+};
+
 struct Player {
 	char name[32];
 	int hp, max_hp;
@@ -15,9 +26,10 @@ struct Player {
 	int inventory[INVENTORY_SIZE];
 	int active_relic; // 0 - нет, 1 - кольцо Жадности, 2 - сапоги-скороходы, 3 - камень тролля
 	int attack, defense;
-	int resources_got; // Сколько ресурсов добыто
-	int monsters_killed;    // Сколько монстров убито
+	struct Stats stats;
 };
+
+
 
 void create_player(struct Player** p);
 void show_player_card(struct Player *p);
