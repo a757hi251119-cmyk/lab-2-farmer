@@ -69,3 +69,22 @@ int load_game(struct Player* p, struct World* w, const char* filename) {
     return 1;
 
 }
+void backup_save(const char* old, const char* new) {
+    FILE* file_read = fopen(old, "r");
+    if (file_read == NULL) return; 
+
+    FILE* file_write = fopen(new, "w");
+    if (file_write == NULL) {
+        fclose(file_read);
+        return;
+    }
+
+    int ch;
+    while ((ch = fgetc(file_read)) != EOF) {
+        fputc(ch, file_write);
+    }
+
+    fclose(file_read);
+    fclose(file_write);
+    printf("Резервная копия создана: %s\n", new);
+}

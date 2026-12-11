@@ -17,14 +17,30 @@ int main(int argc, char* argv[]) {
     load_items(item_names);
 
     if (argc > 1) {
-        pl = safe_malloc(sizeof(struct Player));
-        if (load_game(pl, &world, argv[1]) == 1) {
-            printf("Профиль %s успешно загружен!\n", argv[1]);
+        if (strcmp(argv[1], "--restore") == 0) {
+            printf("Восстановление save.txt из save.bak...\n");
+            backup_save("save.bak", "save.txt"); // восстанавливаем сейв из бэкапа
+
+            pl = safe_malloc(sizeof(struct Player));
+            if (load_game(pl, &world, "save.txt") == 1) {
+                printf("Профиль восстановлен и загружен!\n");
+            }
+            else {
+                printf("Ошибка восстановления! Файл save.bak пуст или повреждён.\n");
+                free(pl);
+                pl = NULL;
+            }
         }
         else {
-            printf("Ошибка: не удалось загрузить %s\n", argv[1]);
-            free(pl);
-            pl = NULL;
+            pl = safe_malloc(sizeof(struct Player));
+            if (load_game(pl, &world, argv[1]) == 1) {
+                printf("Профиль загружен: %s\n", argv[1]);
+            }
+            else {
+                printf("Ошибка загрузки: %s\n", argv[1]);
+                free(pl);
+                pl = NULL;
+            }
         }
     }
 
@@ -121,6 +137,8 @@ int main(int argc, char* argv[]) {
                     floor_end_time = time(NULL);
                     update_floor_time(floor_start_time, floor_end_time, pl);
                     write_diary(&world, pl, item_names, map.floor);
+                    save_game(pl, &world, "autosave.txt");
+                    printf("Автосохранение выполнено.\n");
                     free_map(&map);
                     break;
                 }
@@ -311,11 +329,16 @@ int main(int argc, char* argv[]) {
             pl->hp = pl->max_hp;
             pl->stamina = pl->max_stamina;
             printf("Вы выспались! День %d, 08:00\n", world.day);
+
+            save_game(pl, &world, "autosave.txt");
+            printf("Автосохранение выполнено.\n");
             break;
         case 14:
             if (!check_player(pl)) break;
+            backup_save("save.txt", "save.bak");
             save_game(pl, &world, "save.txt");
-            printf("Прогресс сохранен!");
+            printf("Прогресс сохранен! Старая версия скопирована в save.bak\n");
+            break;
         case 15:
             if (pl != NULL) {
                 printf("Удаляем старого игрока...\n");
