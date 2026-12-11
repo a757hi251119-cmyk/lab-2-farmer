@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-int main() {
+int main(int argc, char* argv[]) {
     struct Player* pl = NULL;
     struct Map* m = NULL;
     struct World world = { 1, START_HOUR };
@@ -15,6 +15,19 @@ int main() {
     int choice;
     srand(time(NULL));
     load_items(item_names);
+
+    if (argc > 1) {
+        pl = safe_malloc(sizeof(struct Player));
+        if (load_game(pl, &world, argv[1]) == 1) {
+            printf("Профиль %s успешно загружен!\n", argv[1]);
+        }
+        else {
+            printf("Ошибка: не удалось загрузить %s\n", argv[1]);
+            free(pl);
+            pl = NULL;
+        }
+    }
+
     do {
         printf("\n=== Супер весёлый фермер ===\n");
         printf("[0] Выход\n");
