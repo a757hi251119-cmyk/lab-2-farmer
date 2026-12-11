@@ -34,3 +34,37 @@ int save_game(struct Player* p, struct World* w, const char* filename) {
     return 1;
 }
 
+
+int load_game(struct Player* p, struct World* w, const char* filename) {
+    FILE* file = fopen(filename, "r");
+    if (file == NULL) {
+        printf("Ошибка!\n");
+        return 0;
+    }
+
+    fscanf(file, "%d", &w->day);
+    fscanf(file, "%d", &w->hour);
+    fscanf(file, "%s", p->name);
+    fscanf(file, "%d", &p->hp);
+    fscanf(file, "%d", &p->max_hp);
+    fscanf(file, "%d", &p->stamina);
+    fscanf(file, "%d", &p->max_stamina);
+    fscanf(file, "%d", &p->gold);
+    fscanf(file, "%d", &p->attack);
+    fscanf(file, "%d", &p->defense);
+    for (int i = 0; i < INVENTORY_SIZE; i++) {
+        fscanf(file, "%d", &p->inventory[i]);
+    }
+    fscanf(file, "%d", &p->stats.steps);
+    fscanf(file, "%d", &p->stats.resources_got);
+    fscanf(file, "%d", &p->stats.monsters_killed);
+    fscanf(file, "%d", &p->stats.max_floor);
+    fscanf(file, "%d", &p->stats.max_dealt_dmg);
+    fscanf(file, "%d", &p->stats.max_got_dmg);
+    fscanf(file, "%d", &p->stats.best_floor_time);
+    fscanf(file, "%d", &p->stats.total_time);
+
+    fclose(file);
+    return 1;
+
+}
